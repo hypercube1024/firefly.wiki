@@ -131,6 +131,7 @@ public class FieldInjectImpl implements FieldInject {
 ```
 
 支持根据Bean Id获取bean，或者通过接口的类型自动获取bean：
+
 1. applicationContext.getBean("foodService");使用id获取bean实例对象
 2. applicationContext.getBean(FoodService?.class);根据类型自动找到实例对象
 
@@ -295,6 +296,7 @@ public class HelloInterceptor {
 
 * 拦截的uri支持使用“*”通配符
 * 拦截器约定方法名称为before和after，before为拦截到url请求时调用，after为controller执行之后并且在视图渲染之前调用
+
 ### 拦截器返回视图
 例子：
 
