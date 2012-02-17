@@ -48,16 +48,16 @@ System.out.println(out.toString());
         <!-- #if ${login} -->
         Welcome ${user.name}
         <!-- #else -->
-        您无法访问
+        can not access
         <!-- #end -->
         </div>
         
         <!-- #if ${user.age} > 15 + 3 -->
-        <div>年龄大于18</div>
+        <div>age more than 18</div>
         <!-- #end -->
         
         <!-- #if 15*2<=${user.age}  -->
-        <div>年龄不小于30</div>
+        <div>age less then 30</div>
         <!-- #end -->
         
         <div>${testFunction(3, "hello", user.age)}</div>
@@ -65,13 +65,13 @@ System.out.println(out.toString());
         
         <div>
         <!-- #if "Pengtao Qiu" == ${user.name} -->
-                城主来了
+                master come
         <!-- #elseif ${user.name} == "Bob" -->
-                厨师来了
+                joke come
         <!-- #elseif ${user.name} == "Jim" -->
-                Jim来了
+                Jim come
         <!-- #else -->
-                小罗罗来了
+                small potato come
         <!-- #end -->
         </div>
 </body>
@@ -84,7 +84,7 @@ System.out.println(out.toString());
 
 ```html
 <div><!-- #eval 3.0 + 3 * 5.0 / 2.0 --></div>
-````
+```
 
 * eval用来打印一个求值表达式
 
@@ -104,7 +104,7 @@ ${i} &nbsp;&nbsp;
 <div>${len(users)}</div>
 <table style="table-layout: fixed;">
         <thead style="text-align: center;">
-        <tr><th>姓名</th><th>年龄</th></tr>
+        <tr><th>name</th><th>age</th></tr>
         </thead>
         <tbody>
         <!-- #for u : ${users} -->
@@ -148,7 +148,7 @@ ${i} &nbsp;&nbsp;
 </head>
 <body>
 <!-- #include /common/top.html -->
-<!-- #include /common/top.html?title=这是第一页 -->
+<!-- #include /common/top.html?title=thisIsOnePage -->
 </body>
 </html>
 ```
@@ -166,7 +166,7 @@ ${i} &nbsp;&nbsp;
 ${msg}&nbsp;&nbsp;${testName}
 </div>
 <div>
-苹果的价格是：${price}
+apple's price: ${price}
 </div>
 
 </body>
