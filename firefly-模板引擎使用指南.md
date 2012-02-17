@@ -29,9 +29,11 @@ System.out.println(out.toString());
 </div>
 </body>
 </html>
-${u.name}打印model对象属性的值。
-${len(users)}是一个函数调用，表示打印users对象的长度
 ```
+
+* ${u.name}打印model对象属性的值。
+* ${len(users)}是一个函数调用，表示打印users对象的长度
+
 
 ## 模版语法
 关键字：if, else, elseif, eval, for, include, set, switch, case
