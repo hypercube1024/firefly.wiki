@@ -39,7 +39,7 @@ firefly.xml配置说明：
 
 1. `<import/>` 节点用来引入其他配置文件，可以声明多个引入多个配置xml文件
 2. `<component-scan/>` 节点用来配置Annotation组件声明，表示annotation包扫描路径，可以配置多个component-scan节点，表示对多个包进行扫描。
-3. `<bean/>` 节点把 test.mixed.impl.FoodRepositoryImpl? 声明成一个组件，id属性是可选的，不填写的时候只能按接口类型获取bean。
+3. `<bean/>` 节点把 test.mixed.impl.FoodRepositoryImpl 声明成一个组件，id属性是可选的，不填写的时候只能按接口类型获取bean。
 4. `<property/>` 节点通过name属性指定javabean中的set方法给组件进行依赖注入。
 5. `<property/>` 节点下可选节点有`<value/><ref/><list/><array/><map/>`
  * `<value/>` 直接注入字面值，并且会根据其字面值自动判断类型，或者通过type属性声明value的类型
@@ -47,7 +47,7 @@ firefly.xml配置说明：
  * `<list/>` 注入Collection接口的各种实现类，会自动匹配set方法参数类型，或者通过type指定特定类型的Collection实现类
  * `<array/>` 注入数组类型，会自动匹配set方法参数类型
  * `<map/>` 注入Map接口的各种实现类，可以通过type指定特定的map接口实现类，没有指定type时自动匹配set方法参数的类型
-具体的xml配置参数可以参看 schema定义
+具体的xml配置参数可以参看 [schema定义](https://github.com/hypercube1024/firefly/blob/master/firefly/src/main/java/com/firefly/core/support/xml/beans.xsd)
 
 
 ### annotation声明组件
@@ -72,7 +72,7 @@ public class FoodServiceImpl implements FoodService {
 }
 ```
 
-@Component("foodService") 其中foodService对应xml声明中的bean id，这是可选项，不填写这一项的时候无法通过id获取bean，但可以按类型自动获取bean。其中FoodRepository?组件是先前在firefly.xml中声明的，xml和annotation声明组件是等效的，在同一个上下文中，能互相注入。当这两种声明方式发生冲突时，ApplicationContext?启动过程当中抛出BeanDefinitionParsingException?异常。
+@Component("foodService") 其中foodService对应xml声明中的bean id，这是可选项，不填写这一项的时候无法通过id获取bean，但可以按类型自动获取bean。其中FoodRepository组件是先前在firefly.xml中声明的，xml和annotation声明组件是等效的，在同一个上下文中，能互相注入。当这两种声明方式发生冲突时，ApplicationContext启动过程当中抛出BeanDefinitionParsingException异常。
 
 #### 方法参数注入
 例子：
@@ -213,7 +213,7 @@ public class HelloController {
 }
 ```
 
-* @RequestMapping?中value定义了请求URI，view定义返回视图的类型，视图包括：jsp、text（文本）、redirect（重定向）、json
+* @RequestMapping中value定义了请求URI，view定义返回视图的类型，视图包括：jsp、text（文本）、redirect（重定向）、json
 * 当视图为jsp、text和redirect时方法的返回值约定为String类型，json支持Object类型
 
 ### 自动封装request参数到javabean
@@ -258,8 +258,8 @@ public class HelloController {
 
 在页面book_create.jsp输入 书名：book1和 价格：123.2，提交后book.jsp页面显示结果为：| 90 | book1 | 测试当前book | 123.2 | true |
 
-* @RequestMapping?中method默认值为get，表示此方法用来处理get请求，可以通过设置method属性来控制处理不同的http请求
-* @HttpParam?自动封装请求参数注入到javabean，，@HttpParam?.value()是可选值，当不为空的时候会自动把Book对象setAttribute里面
+* @RequestMapping中method默认值为get，表示此方法用来处理get请求，可以通过设置method属性来控制处理不同的http请求
+* @HttpParam自动封装请求参数注入到javabean，，@HttpParam.value()是可选值，当不为空的时候会自动把Book对象setAttribute里面
 
 ### 灵活的controller方法参数
 例如：
@@ -272,7 +272,7 @@ public class HelloController {
         }
 ```
 
-controller的方法参数里面可以注入 request、response 或 标注有@HttpParam? 的对象，可以灵活组合
+controller的方法参数里面可以注入 request、response 或 标注有@HttpParam 的对象，可以灵活组合
 
 ### 拦截器的使用
 例子：
