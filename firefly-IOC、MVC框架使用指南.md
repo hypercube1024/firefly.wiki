@@ -48,3 +48,302 @@ firefly.xml配置说明：
  * `<array/>` 注入数组类型，会自动匹配set方法参数类型
  * `<map/>` 注入Map接口的各种实现类，可以通过type指定特定的map接口实现类，没有指定type时自动匹配set方法参数的类型
 具体的xml配置参数可以参看 schema定义
+
+
+### annotation声明组件
+例子：
+```java
+@Component("foodService")
+public class FoodServiceImpl implements FoodService {
+
+        @Inject
+        private FoodRepository foodRepository;
+
+        @Override
+        public Food getFood(String name) {
+                for (Food f : foodRepository.getFood()) {
+                        if (f.getName().equals(name))
+                                return f;
+                }
+                return null;
+        }
+
+}
+```
+@Component("foodService") 其中foodService对应xml声明中的bean id，这是可选项，不填写这一项的时候无法通过id获取bean，但可以按类型自动获取bean。其中FoodRepository?组件是先前在firefly.xml中声明的，xml和annotation声明组件是等效的，在同一个上下文中，能互相注入。当这两种声明方式发生冲突时，ApplicationContext?启动过程当中抛出BeanDefinitionParsingException?异常。
+
+* 方法参数注入
+例子：
+```java
+@Component("methodInject")
+public class MethodInjectImpl implements MethodInject {
+        private AddService addService;
+
+        @Inject
+        public void init(AddService addService) {
+                this.addService = addService;
+        }
+}
+```
+方法参数只支持按类型自动注入
+
+* 属性注入
+例子：
+```java
+@Component("fieldInject")
+public class FieldInjectImpl implements FieldInject {
+
+        @Inject
+        private AddService addService;
+        @Inject("addService")
+        private AddService addService2;
+
+        ......
+}
+```
+属性支持按照属性类型自动注入或者按组件id的方式注入
+
+### 创建IOC容器
+例子：
+```java
+        public static ApplicationContext applicationContext = new XmlApplicationContext(
+                        "firefly.xml");
+
+        @Test
+        public void testInject() {
+                FoodService foodService = applicationContext.getBean("foodService");
+                Food food = foodService.getFood("apple");
+                log.debug(food.getName());
+                Assert.assertThat(food.getPrice(), is(5.3));
+                
+                foodService = applicationContext.getBean(FoodService.class);
+                food = foodService.getFood("strawberry");
+                log.debug(food.getName());
+                Assert.assertThat(food.getPrice(), is(10.00));
+        }
+```
+支持根据Bean Id获取bean，或者通过接口的类型自动获取bean：
+
+1. applicationContext.getBean("foodService");使用id获取bean实例对象
+2. applicationContext.getBean(FoodService?.class);根据类型自动找到实例对象
+## Web框架
+使用MVC模式，依赖firefly的IOC模块，使用Annotation配置方式
+
+### 前端控制器
+在web.xml里面添加前端控制器，默认读取的配置文件为firefly.xml，也可以通过init-param自定义配置文件名
+```xml
+<servlet>
+        <servlet-name>fireflyMVC</servlet-name>
+        <servlet-class>com.firefly.mvc.web.servlet.DispatcherServlet</servlet-class>
+        <!-- <init-param>
+                <param-name>contextConfigLocation</param-name>
+                <param-value>
+                        firefly_mvc.xml
+                </param-value>
+        </init-param> -->
+        <load-on-startup>1</load-on-startup>
+</servlet>
+<servlet-mapping>
+        <servlet-name>fireflyMVC</servlet-name>
+        <url-pattern>/app/*</url-pattern>
+</servlet-mapping>
+```
+firefly.xml配置文件
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://code.google.com/p/firefly/beans"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="http://code.google.com/p/firefly/beans 
+http://firefly.googlecode.com/files/beans.xsd">
+
+        <component-scan base-package="com.test.sample"/>
+        <mvc view-path="/WEB-INF/page" view-encoding="UTF-8"/>
+
+</beans>
+```
+`<mvc/>`节点有两个属性，view-path表示jsp视图存放的路径，view-encoding为返回视图的字符集
+
+### Controller使用
+例子：
+```java
+@Controller
+public class HelloController {
+        @RequestMapping(value = "/hello")
+        public String index(HttpServletRequest request) {
+
+                request.setAttribute("hello", "你好 firefly!");
+
+                return "/index.jsp";
+        }
+
+        @RequestMapping(value = "/hello1", view = View.TEXT)
+        public String hello1(HttpServletResponse response,
+                        HttpServletRequest request) {
+
+                return "测试一下";
+        }
+
+        @RequestMapping(value = "/hello5", view = View.REDIRECT)
+        public String hello5(HttpServletRequest request,
+                        HttpServletResponse response) {
+                return "/hello";
+        }
+
+        @RequestMapping(value = "/hello/json", view = View.JSON)
+        public Object helloJson(HttpServletResponse response,
+                        HttpServletRequest request) {
+                HelloJson helloJson = new HelloJson();
+                helloJson.setId(3);
+                helloJson.setText("测试json");
+                return helloJson;
+        }
+}
+```
+* @RequestMapping?中value定义了请求URI，view定义返回视图的类型，视图包括：jsp、text（文本）、redirect（重定向）、json
+* 当视图为jsp、text和redirect时方法的返回值约定为String类型，json支持Object类型
+### 自动封装request参数到javabean
+例子：
+```java
+        @RequestMapping(value = "/book/add")
+        public String gotoCreateBook() {
+                return "/book_create.jsp";
+        }
+
+        @RequestMapping(value = "/book/create", method = HttpMethod.POST)
+        public String createBook(@HttpParam("book") Book book) {
+                book.setSell(true);
+                book.setText("测试当前book");
+                book.setId(90);
+                return "/book.jsp";
+        }
+```
+页面book_create.jsp
+```html
+......
+<form action="<c:url value="/app/book/create"></c:url>" method="POST">
+        书名：<input type="text" name="title"></input><br/>
+        价格：<input type="text" name="price"></input><br/>
+        <input type="submit" value="提交"></input>
+</form>
+......
+```
+页面book.jsp
+```html
+......
+<body>
+| ${book.id} | ${book.title} | ${book.text} | ${book.price} | ${book.sell} |
+</body>
+......
+```
+在页面book_create.jsp输入 书名：book1和 价格：123.2，提交后book.jsp页面显示结果为：| 90 | book1 | 测试当前book | 123.2 | true |
+
+* @RequestMapping?中method默认值为get，表示此方法用来处理get请求，可以通过设置method属性来控制处理不同的http请求
+* @HttpParam?自动封装请求参数注入到javabean，，@HttpParam?.value()是可选值，当不为空的时候会自动把Book对象setAttribute里面
+### 灵活的controller方法参数
+例如：
+```java
+        @RequestMapping(value = "/hello/value")
+        public String helloValue(HttpServletRequest request, @HttpParam Book book) {
+                request.setAttribute("book", book);
+                return "/book.jsp";
+        }
+```
+controller的方法参数里面可以注入 request、response 或 标注有@HttpParam? 的对象，可以灵活组合
+
+### 拦截器的使用
+例子：
+```java
+@Interceptor(uri = "/hello*")
+public class HelloInterceptor {
+        private static Logger log = LoggerFactory.getLogger(HelloInterceptor.class);
+
+        public void before(HttpServletRequest request, HttpServletResponse response) {
+                log.info("before [{}]", request.getRequestURI());
+        }
+
+        public String after(HttpServletRequest request, HttpServletResponse response) {
+                log.info("after [{}]", request.getRequestURI());
+                return null;
+        }
+}
+```
+* 拦截的uri支持使用“*”通配符
+* 拦截器约定方法名称为before和after，before为拦截到url请求时调用，after为controller执行之后并且在视图渲染之前调用
+### 拦截器返回视图
+例子：
+```java
+@Interceptor(uri = "/ti", view = View.REDIRECT)
+public class Hello2Interceptor {
+        private static Logger log = LoggerFactory
+                        .getLogger(Hello2Interceptor.class);
+
+        public String before(HttpServletRequest request,
+                        HttpServletResponse response) {
+                log.info("ti before [{}]", request.getRequestURI());
+                return "/hello2";
+        }
+
+        public String after(HttpServletRequest request, HttpServletResponse response) {
+                log.info("ti after [{}]", request.getRequestURI());
+                return "/hello3";
+        }
+}
+```
+* 当“/ti”对应的controller执行之后，返回的视图将变成拦截器返回的视图，拦截器return null或者返回值为void时拦截栈会继续执行，有返回值的情况下会中断拦截栈，直接渲染拦截器返回的视图。
+### 拦截器获取controller返回的视图
+例子：
+```java
+public String after(HttpServletRequest request, HttpServletResponse response, String view) {
+        log.info("after 0 [{}], return [{}]", request.getRequestURI(), view);
+        return view;
+}
+```
+* 在after拦截器里面增加String类型的参数可以获取controller的返回值
+### 定义拦截栈顺序
+例子：
+```java
+@Interceptor(uri = "/itest*/t*", order = 1)
+public class ItestInterceptor {
+        private static Logger log = LoggerFactory.getLogger(ItestInterceptor.class);
+
+        public void before(HttpServletRequest request, HttpServletResponse response) {
+                log.info("before 1 [{}]", request.getRequestURI());
+        }
+
+        public String after(HttpServletRequest request, HttpServletResponse response) {
+                log.info("after 1 [{}]", request.getRequestURI());
+                return null;
+        }
+}
+
+@Interceptor(uri = "/itest*")
+public class HelloInterceptor {
+        private static Logger log = LoggerFactory.getLogger(HelloInterceptor.class);
+
+        public void before(HttpServletRequest request, HttpServletResponse response) {
+                log.info("before 0 [{}]", request.getRequestURI());
+        }
+
+        public String after(HttpServletRequest request, HttpServletResponse response) {
+                log.info("after 0 [{}]", request.getRequestURI());
+                return null;
+        }
+}
+```
+这两个拦截器拦截的controller为：
+```java
+        @RequestMapping(value = "/itest2/t2")
+        public String index2(HttpServletRequest request) {
+                request.setAttribute("hello", "你好 itest2!");
+                return "/index.jsp";
+        }
+```
+通过order属性定义拦截器的顺序，order越小拦截器越先执行，order默认值为0
+最后log打印信息如下：
+
+```
+[com.test.sample.interceptor.HelloInterceptor]-[INFO]-2011-01-02 22:07:17,976 ## before 0 [/firefly-demo/app/itest2/t2]
+[com.test.sample.interceptor.ItestInterceptor]-[INFO]-2011-01-02 22:07:17,976 ## before 1 [/firefly-demo/app/itest2/t2]
+[com.test.sample.interceptor.ItestInterceptor]-[INFO]-2011-01-02 22:07:17,976 ## after 1 [/firefly-demo/app/itest2/t2]
+[com.test.sample.interceptor.HelloInterceptor]-[INFO]-2011-01-02 22:07:17,976 ## after 0 [/firefly-demo/app/itest2/t2]
+```
