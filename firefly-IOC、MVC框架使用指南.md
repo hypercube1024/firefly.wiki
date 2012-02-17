@@ -52,6 +52,7 @@ firefly.xml配置说明：
 
 ### annotation声明组件
 例子：
+
 ```java
 @Component("foodService")
 public class FoodServiceImpl implements FoodService {
@@ -72,8 +73,9 @@ public class FoodServiceImpl implements FoodService {
 ```
 @Component("foodService") 其中foodService对应xml声明中的bean id，这是可选项，不填写这一项的时候无法通过id获取bean，但可以按类型自动获取bean。其中FoodRepository?组件是先前在firefly.xml中声明的，xml和annotation声明组件是等效的，在同一个上下文中，能互相注入。当这两种声明方式发生冲突时，ApplicationContext?启动过程当中抛出BeanDefinitionParsingException?异常。
 
-* 方法参数注入
+#### 方法参数注入
 例子：
+
 ```java
 @Component("methodInject")
 public class MethodInjectImpl implements MethodInject {
@@ -87,8 +89,9 @@ public class MethodInjectImpl implements MethodInject {
 ```
 方法参数只支持按类型自动注入
 
-* 属性注入
+#### 属性注入
 例子：
+
 ```java
 @Component("fieldInject")
 public class FieldInjectImpl implements FieldInject {
@@ -105,6 +108,7 @@ public class FieldInjectImpl implements FieldInject {
 
 ### 创建IOC容器
 例子：
+
 ```java
         public static ApplicationContext applicationContext = new XmlApplicationContext(
                         "firefly.xml");
@@ -126,11 +130,13 @@ public class FieldInjectImpl implements FieldInject {
 
 1. applicationContext.getBean("foodService");使用id获取bean实例对象
 2. applicationContext.getBean(FoodService?.class);根据类型自动找到实例对象
+
 ## Web框架
 使用MVC模式，依赖firefly的IOC模块，使用Annotation配置方式
 
 ### 前端控制器
 在web.xml里面添加前端控制器，默认读取的配置文件为firefly.xml，也可以通过init-param自定义配置文件名
+
 ```xml
 <servlet>
         <servlet-name>fireflyMVC</servlet-name>
@@ -148,7 +154,9 @@ public class FieldInjectImpl implements FieldInject {
         <url-pattern>/app/*</url-pattern>
 </servlet-mapping>
 ```
+
 firefly.xml配置文件
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://code.google.com/p/firefly/beans"
@@ -161,10 +169,13 @@ http://firefly.googlecode.com/files/beans.xsd">
 
 </beans>
 ```
+
 `<mvc/>`节点有两个属性，view-path表示jsp视图存放的路径，view-encoding为返回视图的字符集
 
 ### Controller使用
+
 例子：
+
 ```java
 @Controller
 public class HelloController {
@@ -199,10 +210,14 @@ public class HelloController {
         }
 }
 ```
+
 * @RequestMapping?中value定义了请求URI，view定义返回视图的类型，视图包括：jsp、text（文本）、redirect（重定向）、json
 * 当视图为jsp、text和redirect时方法的返回值约定为String类型，json支持Object类型
+
 ### 自动封装request参数到javabean
+
 例子：
+
 ```java
         @RequestMapping(value = "/book/add")
         public String gotoCreateBook() {
@@ -217,7 +232,9 @@ public class HelloController {
                 return "/book.jsp";
         }
 ```
+
 页面book_create.jsp
+
 ```html
 ......
 <form action="<c:url value="/app/book/create"></c:url>" method="POST">
@@ -227,7 +244,9 @@ public class HelloController {
 </form>
 ......
 ```
+
 页面book.jsp
+
 ```html
 ......
 <body>
@@ -235,12 +254,16 @@ public class HelloController {
 </body>
 ......
 ```
+
 在页面book_create.jsp输入 书名：book1和 价格：123.2，提交后book.jsp页面显示结果为：| 90 | book1 | 测试当前book | 123.2 | true |
 
 * @RequestMapping?中method默认值为get，表示此方法用来处理get请求，可以通过设置method属性来控制处理不同的http请求
 * @HttpParam?自动封装请求参数注入到javabean，，@HttpParam?.value()是可选值，当不为空的时候会自动把Book对象setAttribute里面
+
 ### 灵活的controller方法参数
+
 例如：
+
 ```java
         @RequestMapping(value = "/hello/value")
         public String helloValue(HttpServletRequest request, @HttpParam Book book) {
