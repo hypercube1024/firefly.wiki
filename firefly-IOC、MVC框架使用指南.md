@@ -9,7 +9,8 @@ IOC为firefly的核心模块，支持Annotation或XML配置方式，组件生命
 1. 把firefly.jar放入classpath下
 2. 在classpath下创建firefly.xml文件
 firefly.xml文件例子：
-`
+
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://code.google.com/p/firefly/beans"
                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -30,4 +31,4 @@ http://firefly.googlecode.com/files/beans.xsd">
         </bean>
 
 </beans>
-`
+```
