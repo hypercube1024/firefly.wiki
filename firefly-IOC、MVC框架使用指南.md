@@ -71,6 +71,7 @@ public class FoodServiceImpl implements FoodService {
 
 }
 ```
+
 @Component("foodService") 其中foodService对应xml声明中的bean id，这是可选项，不填写这一项的时候无法通过id获取bean，但可以按类型自动获取bean。其中FoodRepository?组件是先前在firefly.xml中声明的，xml和annotation声明组件是等效的，在同一个上下文中，能互相注入。当这两种声明方式发生冲突时，ApplicationContext?启动过程当中抛出BeanDefinitionParsingException?异常。
 
 #### 方法参数注入
@@ -87,6 +88,7 @@ public class MethodInjectImpl implements MethodInject {
         }
 }
 ```
+
 方法参数只支持按类型自动注入
 
 #### 属性注入
@@ -104,6 +106,7 @@ public class FieldInjectImpl implements FieldInject {
         ......
 }
 ```
+
 属性支持按照属性类型自动注入或者按组件id的方式注入
 
 ### 创建IOC容器
@@ -126,8 +129,8 @@ public class FieldInjectImpl implements FieldInject {
                 Assert.assertThat(food.getPrice(), is(10.00));
         }
 ```
-支持根据Bean Id获取bean，或者通过接口的类型自动获取bean：
 
+支持根据Bean Id获取bean，或者通过接口的类型自动获取bean：
 1. applicationContext.getBean("foodService");使用id获取bean实例对象
 2. applicationContext.getBean(FoodService?.class);根据类型自动找到实例对象
 
@@ -173,7 +176,6 @@ http://firefly.googlecode.com/files/beans.xsd">
 `<mvc/>`节点有两个属性，view-path表示jsp视图存放的路径，view-encoding为返回视图的字符集
 
 ### Controller使用
-
 例子：
 
 ```java
@@ -215,7 +217,6 @@ public class HelloController {
 * 当视图为jsp、text和redirect时方法的返回值约定为String类型，json支持Object类型
 
 ### 自动封装request参数到javabean
-
 例子：
 
 ```java
@@ -261,7 +262,6 @@ public class HelloController {
 * @HttpParam?自动封装请求参数注入到javabean，，@HttpParam?.value()是可选值，当不为空的时候会自动把Book对象setAttribute里面
 
 ### 灵活的controller方法参数
-
 例如：
 
 ```java
@@ -271,10 +271,12 @@ public class HelloController {
                 return "/book.jsp";
         }
 ```
+
 controller的方法参数里面可以注入 request、response 或 标注有@HttpParam? 的对象，可以灵活组合
 
 ### 拦截器的使用
 例子：
+
 ```java
 @Interceptor(uri = "/hello*")
 public class HelloInterceptor {
@@ -290,10 +292,12 @@ public class HelloInterceptor {
         }
 }
 ```
+
 * 拦截的uri支持使用“*”通配符
 * 拦截器约定方法名称为before和after，before为拦截到url请求时调用，after为controller执行之后并且在视图渲染之前调用
 ### 拦截器返回视图
 例子：
+
 ```java
 @Interceptor(uri = "/ti", view = View.REDIRECT)
 public class Hello2Interceptor {
@@ -312,18 +316,23 @@ public class Hello2Interceptor {
         }
 }
 ```
+
 * 当“/ti”对应的controller执行之后，返回的视图将变成拦截器返回的视图，拦截器return null或者返回值为void时拦截栈会继续执行，有返回值的情况下会中断拦截栈，直接渲染拦截器返回的视图。
 ### 拦截器获取controller返回的视图
 例子：
+
 ```java
 public String after(HttpServletRequest request, HttpServletResponse response, String view) {
         log.info("after 0 [{}], return [{}]", request.getRequestURI(), view);
         return view;
 }
 ```
+
 * 在after拦截器里面增加String类型的参数可以获取controller的返回值
+
 ### 定义拦截栈顺序
 例子：
+
 ```java
 @Interceptor(uri = "/itest*/t*", order = 1)
 public class ItestInterceptor {
@@ -353,7 +362,9 @@ public class HelloInterceptor {
         }
 }
 ```
+
 这两个拦截器拦截的controller为：
+
 ```java
         @RequestMapping(value = "/itest2/t2")
         public String index2(HttpServletRequest request) {
@@ -361,6 +372,7 @@ public class HelloInterceptor {
                 return "/index.jsp";
         }
 ```
+
 通过order属性定义拦截器的顺序，order越小拦截器越先执行，order默认值为0
 最后log打印信息如下：
 
