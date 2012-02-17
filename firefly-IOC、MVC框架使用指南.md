@@ -6,7 +6,7 @@
 ## IOC
 IOC为firefly的核心模块，支持Annotation或XML配置方式，组件生命周期为单例。
 
-### xml声明组件
+#### xml声明组件
 1. 把firefly.jar放入classpath下
 2. 在classpath下创建firefly.xml文件
 firefly.xml文件例子：
