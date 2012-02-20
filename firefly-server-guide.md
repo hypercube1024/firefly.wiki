@@ -28,6 +28,19 @@ firefly-access=INFO,/data/logs
 * 在classpath下添加firefly.xml文件，里面配置了模版引擎路径、字符集、以及annotation包扫描路径。
 
 ```java
+@Controller
+public class IndexController {
+        @RequestMapping(value = "/index")
+        public String index(HttpServletRequest request, HttpServletResponse response) {
+                request.setAttribute("hello", "hello firefly");
+                return "/index.html";
+        }
+}
+```
+
+* 添加controller，注册/index。
+
+```java
 public static void main(String[] args) throws Throwable {
         String serverHome = new File(new File(Bootstrap.class.getResource("/")
                                 .toURI()).getParent(), "/page").getAbsolutePath();
@@ -35,7 +48,8 @@ public static void main(String[] args) throws Throwable {
 }
 ```
 
-* 编写main函数，启动firefly应用服务器，serverHome是模版页面以及其他静态资源存放的根目录。
+＊ 编写main函数，启动firefly应用服务器，serverHome是模版页面以及其他静态资源存放的根目录。
+* 虽然controller注册的URI是/index，但是实际注册的URI应该是contextPath + servletPath + uri，firefly默认的contextPath为空字符串，servletPath是/app，所以实际访问地址是http://localhost:6655/app/index
 
 ## 参数详细说明
 
