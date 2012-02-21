@@ -48,7 +48,7 @@ public static void main(String[] args) throws Throwable {
 }
 ```
 
-＊ 编写main函数，启动firefly应用服务器，serverHome是模版页面以及其他静态资源存放的根目录。
+* 编写main函数，启动firefly应用服务器，serverHome是模版页面以及其他静态资源存放的根目录。
 * 虽然controller注册的URI是/index，但是实际注册的URI应该是contextPath + servletPath + uri，firefly默认的contextPath为空字符串，servletPath是/app，所以实际访问地址是http://localhost:6655/app/index
 
 ## 参数详细说明
