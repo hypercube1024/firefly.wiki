@@ -139,7 +139,9 @@ public class FieldInjectImpl implements FieldInject {
 使用MVC模式，依赖firefly的IOC模块，使用Annotation配置方式
 
 ### 前端控制器
-在web.xml里面添加前端控制器，默认读取的配置文件为firefly.xml，也可以通过init-param自定义配置文件名
+
+* firefly在Java EE环境下使用，需要添加web.xml文件。在web.xml里面添加前端控制器，默认读取的配置文件为firefly.xml，也可以通过init-param自定义配置文件名。
+* 如果使用firefly web server则不需要添加web.xml，firefly内嵌的web server已经和mvc框架无缝集成，详情请参看[应用服务器](https://github.com/hypercube1024/firefly/wiki/firefly-server-guide)文档
 
 ```xml
 <servlet>
@@ -169,12 +171,14 @@ firefly.xml配置文件
 http://firefly.googlecode.com/files/beans.xsd">
 
         <component-scan base-package="com.test.sample"/>
-        <mvc view-path="/WEB-INF/page" view-encoding="UTF-8"/>
+        <mvc view-path="/WEB-INF/page" view-encoding="UTF-8" view-type="fft"/>
 
 </beans>
 ```
 
-`<mvc/>`节点有两个属性，view-path表示jsp视图存放的路径，view-encoding为返回视图的字符集
+* view-path表示模版视图存放的路径
+* view-encoding为返回视图的字符集
+* view-type表示视图默认类型，如果使用内嵌的firefly server，只能支持fft类型（即firefly-template）。在Java EE环境下可以使用fft或者jsp
 
 ### Controller使用
 例子：
@@ -182,35 +186,32 @@ http://firefly.googlecode.com/files/beans.xsd">
 ```java
 @Controller
 public class HelloController {
-        @RequestMapping(value = "/hello")
-        public String index(HttpServletRequest request) {
+    @RequestMapping(value = "/hello")
+    public String index(HttpServletRequest request) {
+        request.setAttribute("hello", "你好 firefly!");
+        return "/index.jsp";
+    }
 
-                request.setAttribute("hello", "你好 firefly!");
-
-                return "/index.jsp";
-        }
-
-        @RequestMapping(value = "/hello1", view = View.TEXT)
-        public String hello1(HttpServletResponse response,
+    @RequestMapping(value = "/hello1", view = View.TEXT)
+    public String hello1(HttpServletResponse response,
                         HttpServletRequest request) {
+        return "测试一下";
+    }
 
-                return "测试一下";
-        }
-
-        @RequestMapping(value = "/hello5", view = View.REDIRECT)
-        public String hello5(HttpServletRequest request,
+    @RequestMapping(value = "/hello5", view = View.REDIRECT)
+    public String hello5(HttpServletRequest request,
                         HttpServletResponse response) {
-                return "/hello";
-        }
+        return "/hello";
+    }
 
-        @RequestMapping(value = "/hello/json", view = View.JSON)
-        public Object helloJson(HttpServletResponse response,
+    @RequestMapping(value = "/hello/json", view = View.JSON)
+    public Object helloJson(HttpServletResponse response,
                         HttpServletRequest request) {
-                HelloJson helloJson = new HelloJson();
-                helloJson.setId(3);
-                helloJson.setText("测试json");
-                return helloJson;
-        }
+        HelloJson helloJson = new HelloJson();
+        helloJson.setId(3);
+        helloJson.setText("测试json");
+        return helloJson;
+    }
 }
 ```
 
@@ -221,18 +222,18 @@ public class HelloController {
 例子：
 
 ```java
-        @RequestMapping(value = "/book/add")
-        public String gotoCreateBook() {
-                return "/book_create.jsp";
-        }
+    @RequestMapping(value = "/book/add")
+    public String gotoCreateBook() {
+        return "/book_create.jsp";
+    }
 
-        @RequestMapping(value = "/book/create", method = HttpMethod.POST)
-        public String createBook(@HttpParam("book") Book book) {
-                book.setSell(true);
-                book.setText("测试当前book");
-                book.setId(90);
-                return "/book.jsp";
-        }
+    @RequestMapping(value = "/book/create", method = HttpMethod.POST)
+    public String createBook(@HttpParam("book") Book book) {
+        book.setSell(true);
+        book.setText("测试当前book");
+        book.setId(90);
+        return "/book.jsp";
+    }
 ```
 
 页面book_create.jsp
