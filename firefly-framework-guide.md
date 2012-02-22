@@ -68,7 +68,6 @@ public class FoodServiceImpl implements FoodService {
                 }
                 return null;
         }
-
 }
 ```
 
@@ -113,21 +112,20 @@ public class FieldInjectImpl implements FieldInject {
 例子：
 
 ```java
-        public static ApplicationContext applicationContext = new XmlApplicationContext(
-                        "firefly.xml");
+public static ApplicationContext applicationContext = new XmlApplicationContext("firefly.xml");
 
-        @Test
-        public void testInject() {
-                FoodService foodService = applicationContext.getBean("foodService");
-                Food food = foodService.getFood("apple");
-                log.debug(food.getName());
-                Assert.assertThat(food.getPrice(), is(5.3));
+@Test
+public void testInject() {
+    FoodService foodService = applicationContext.getBean("foodService");
+    Food food = foodService.getFood("apple");
+    log.debug(food.getName());
+    Assert.assertThat(food.getPrice(), is(5.3));
                 
-                foodService = applicationContext.getBean(FoodService.class);
-                food = foodService.getFood("strawberry");
-                log.debug(food.getName());
-                Assert.assertThat(food.getPrice(), is(10.00));
-        }
+    foodService = applicationContext.getBean(FoodService.class);
+    food = foodService.getFood("strawberry");
+    log.debug(food.getName());
+    Assert.assertThat(food.getPrice(), is(10.00));
+}
 ```
 
 支持根据Bean Id获取bean，或者通过接口的类型自动获取bean：
@@ -189,13 +187,13 @@ public class HelloController {
     @RequestMapping(value = "/hello")
     public String index(HttpServletRequest request) {
         request.setAttribute("hello", "你好 firefly!");
-        return "/index.jsp";
+        return "/index.html";
     }
 
     @RequestMapping(value = "/hello1", view = View.TEXT)
     public String hello1(HttpServletResponse response,
                         HttpServletRequest request) {
-        return "测试一下";
+        return "hello world";
     }
 
     @RequestMapping(value = "/hello5", view = View.REDIRECT)
@@ -224,31 +222,31 @@ public class HelloController {
 ```java
     @RequestMapping(value = "/book/add")
     public String gotoCreateBook() {
-        return "/book_create.jsp";
+        return "/book_create.html";
     }
 
     @RequestMapping(value = "/book/create", method = HttpMethod.POST)
     public String createBook(@HttpParam("book") Book book) {
         book.setSell(true);
-        book.setText("测试当前book");
+        book.setText("this book");
         book.setId(90);
         return "/book.jsp";
     }
 ```
 
-页面book_create.jsp
+页面book_create.html
 
 ```html
 ......
-<form action="<c:url value="/app/book/create"></c:url>" method="POST">
-        书名：<input type="text" name="title"></input><br/>
-        价格：<input type="text" name="price"></input><br/>
-        <input type="submit" value="提交"></input>
+<form action="create" method="POST">
+        book name：<input type="text" name="title"></input><br/>
+        price：<input type="text" name="price"></input><br/>
+        <input type="submit" value="submit"></input>
 </form>
 ......
 ```
 
-页面book.jsp
+页面book.html
 
 ```html
 ......
@@ -258,7 +256,7 @@ public class HelloController {
 ......
 ```
 
-在页面book_create.jsp输入 书名：book1和 价格：123.2，提交后book.jsp页面显示结果为：| 90 | book1 | 测试当前book | 123.2 | true |
+在页面book_create.html输入 书名：book1和 价格：123.2，提交后book.jsp页面显示结果为：| 90 | book1 | this book | 123.2 | true |
 
 * @RequestMapping中method默认值为get，表示此方法用来处理get请求，可以通过设置method属性来控制处理不同的http请求
 * @HttpParam自动封装请求参数注入到javabean，，@HttpParam.value()是可选值，当不为空的时候会自动把Book对象setAttribute里面
@@ -270,7 +268,7 @@ public class HelloController {
         @RequestMapping(value = "/hello/value")
         public String helloValue(HttpServletRequest request, @HttpParam Book book) {
                 request.setAttribute("book", book);
-                return "/book.jsp";
+                return "/book.html";
         }
 ```
 
@@ -372,7 +370,7 @@ public class HelloInterceptor {
 ```java
         @RequestMapping(value = "/itest2/t2")
         public String index2(HttpServletRequest request) {
-                request.setAttribute("hello", "你好 itest2!");
+                request.setAttribute("hello", "hello itest2!");
                 return "/index.jsp";
         }
 ```
