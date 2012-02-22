@@ -19,18 +19,18 @@ firefly.xml文件例子：
                 xsi:schemaLocation="http://code.google.com/p/firefly/beans 
 http://firefly.googlecode.com/files/beans.xsd">
 
-        <import resource="fruit.xml"/>
-        <component-scan base-package="test.mixed"/>
+    <import resource="fruit.xml"/>
+    <component-scan base-package="test.mixed"/>
 
-        <bean id="foodRepository" class="test.mixed.impl.FoodRepositoryImpl">
-                <property name="food">
-                        <list>
-                                <ref bean="apple"/>
-                                <ref bean="orange"/>
-                                <ref bean="strawberry"/>
-                        </list>
-                </property>
-        </bean>
+    <bean id="foodRepository" class="test.mixed.impl.FoodRepositoryImpl">
+        <property name="food">
+            <list>
+                <ref bean="apple"/>
+                <ref bean="orange"/>
+                <ref bean="strawberry"/>
+           </list>
+        </property>
+    </bean>
 
 </beans>
 ```
@@ -57,17 +57,17 @@ firefly.xml配置说明：
 @Component("foodService")
 public class FoodServiceImpl implements FoodService {
 
-        @Inject
-        private FoodRepository foodRepository;
+    @Inject
+    private FoodRepository foodRepository;
 
-        @Override
-        public Food getFood(String name) {
-                for (Food f : foodRepository.getFood()) {
-                        if (f.getName().equals(name))
-                                return f;
-                }
-                return null;
+    @Override
+    public Food getFood(String name) {
+        for (Food f : foodRepository.getFood()) {
+            if (f.getName().equals(name))
+                return f;
         }
+        return null;
+    }
 }
 ```
 
@@ -79,12 +79,12 @@ public class FoodServiceImpl implements FoodService {
 ```java
 @Component("methodInject")
 public class MethodInjectImpl implements MethodInject {
-        private AddService addService;
+    private AddService addService;
 
-        @Inject
-        public void init(AddService addService) {
-                this.addService = addService;
-        }
+    @Inject
+    public void init(AddService addService) {
+        this.addService = addService;
+    }
 }
 ```
 
@@ -97,11 +97,11 @@ public class MethodInjectImpl implements MethodInject {
 @Component("fieldInject")
 public class FieldInjectImpl implements FieldInject {
 
-        @Inject
-        private AddService addService;
-        @Inject("addService")
-        private AddService addService2;
+    @Inject
+    private AddService addService;
 
+    @Inject("addService")
+    private AddService addService2;
         ......
 }
 ```
@@ -143,19 +143,17 @@ public void testInject() {
 
 ```xml
 <servlet>
-        <servlet-name>fireflyMVC</servlet-name>
-        <servlet-class>com.firefly.mvc.web.servlet.DispatcherServlet</servlet-class>
-        <!-- <init-param>
-                <param-name>contextConfigLocation</param-name>
-                <param-value>
-                        firefly_mvc.xml
-                </param-value>
-        </init-param> -->
-        <load-on-startup>1</load-on-startup>
+    <servlet-name>fireflyMVC</servlet-name>
+    <servlet-class>com.firefly.mvc.web.servlet.DispatcherServlet</servlet-class>
+    <!-- <init-param>
+        <param-name>contextConfigLocation</param-name>
+        <param-value>firefly_mvc.xml</param-value>
+    </init-param> -->
+    <load-on-startup>1</load-on-startup>
 </servlet>
 <servlet-mapping>
-        <servlet-name>fireflyMVC</servlet-name>
-        <url-pattern>/app/*</url-pattern>
+    <servlet-name>fireflyMVC</servlet-name>
+    <url-pattern>/app/*</url-pattern>
 </servlet-mapping>
 ```
 
@@ -168,8 +166,8 @@ firefly.xml配置文件
                 xsi:schemaLocation="http://code.google.com/p/firefly/beans 
 http://firefly.googlecode.com/files/beans.xsd">
 
-        <component-scan base-package="com.test.sample"/>
-        <mvc view-path="/WEB-INF/page" view-encoding="UTF-8" view-type="fft"/>
+    <component-scan base-package="com.test.sample"/>
+    <mvc view-path="/WEB-INF/page" view-encoding="UTF-8" view-type="fft"/>
 
 </beans>
 ```
@@ -220,18 +218,18 @@ public class HelloController {
 例子：
 
 ```java
-    @RequestMapping(value = "/book/add")
-    public String gotoCreateBook() {
-        return "/book_create.html";
-    }
+@RequestMapping(value = "/book/add")
+public String gotoCreateBook() {
+    return "/book_create.html";
+}
 
-    @RequestMapping(value = "/book/create", method = HttpMethod.POST)
-    public String createBook(@HttpParam("book") Book book) {
-        book.setSell(true);
-        book.setText("this book");
-        book.setId(90);
-        return "/book.jsp";
-    }
+@RequestMapping(value = "/book/create", method = HttpMethod.POST)
+public String createBook(@HttpParam("book") Book book) {
+    book.setSell(true);
+    book.setText("this book");
+    book.setId(90);
+    return "/book.jsp";
+}
 ```
 
 页面book_create.html
@@ -239,9 +237,9 @@ public class HelloController {
 ```html
 ......
 <form action="create" method="POST">
-        book name：<input type="text" name="title"></input><br/>
-        price：<input type="text" name="price"></input><br/>
-        <input type="submit" value="submit"></input>
+    book name：<input type="text" name="title"></input><br/>
+    price：<input type="text" name="price"></input><br/>
+    <input type="submit" value="submit"></input>
 </form>
 ......
 ```
@@ -265,11 +263,11 @@ public class HelloController {
 例如：
 
 ```java
-        @RequestMapping(value = "/hello/value")
-        public String helloValue(HttpServletRequest request, @HttpParam Book book) {
-                request.setAttribute("book", book);
-                return "/book.html";
-        }
+@RequestMapping(value = "/hello/value")
+public String helloValue(HttpServletRequest request, @HttpParam Book book) {
+    request.setAttribute("book", book);
+    return "/book.html";
+}
 ```
 
 controller的方法参数里面可以注入 request、response 或 标注有@HttpParam 的对象，可以灵活组合
@@ -280,16 +278,16 @@ controller的方法参数里面可以注入 request、response 或 标注有@Htt
 ```java
 @Interceptor(uri = "/hello*")
 public class HelloInterceptor {
-        private static Logger log = LoggerFactory.getLogger(HelloInterceptor.class);
+    private static Logger log = LoggerFactory.getLogger(HelloInterceptor.class);
 
-        public void before(HttpServletRequest request, HttpServletResponse response) {
-                log.info("before [{}]", request.getRequestURI());
-        }
+    public void before(HttpServletRequest request, HttpServletResponse response) {
+        log.info("before [{}]", request.getRequestURI());
+    }
 
-        public String after(HttpServletRequest request, HttpServletResponse response) {
-                log.info("after [{}]", request.getRequestURI());
-                return null;
-        }
+    public String after(HttpServletRequest request, HttpServletResponse response) {
+        log.info("after [{}]", request.getRequestURI());
+        return null;
+    }
 }
 ```
 
@@ -302,19 +300,17 @@ public class HelloInterceptor {
 ```java
 @Interceptor(uri = "/ti", view = View.REDIRECT)
 public class Hello2Interceptor {
-        private static Logger log = LoggerFactory
-                        .getLogger(Hello2Interceptor.class);
+    private static Logger log = LoggerFactory.getLogger(Hello2Interceptor.class);
 
-        public String before(HttpServletRequest request,
-                        HttpServletResponse response) {
-                log.info("ti before [{}]", request.getRequestURI());
-                return "/hello2";
-        }
+    public String before(HttpServletRequest request, HttpServletResponse response) {
+        log.info("ti before [{}]", request.getRequestURI());
+        return "/hello2";
+    }
 
-        public String after(HttpServletRequest request, HttpServletResponse response) {
-                log.info("ti after [{}]", request.getRequestURI());
-                return "/hello3";
-        }
+    public String after(HttpServletRequest request, HttpServletResponse response) {
+        log.info("ti after [{}]", request.getRequestURI());
+        return "/hello3";
+    }
 }
 ```
 
@@ -325,8 +321,8 @@ public class Hello2Interceptor {
 
 ```java
 public String after(HttpServletRequest request, HttpServletResponse response, String view) {
-        log.info("after 0 [{}], return [{}]", request.getRequestURI(), view);
-        return view;
+    log.info("after 0 [{}], return [{}]", request.getRequestURI(), view);
+    return view;
 }
 ```
 
@@ -338,41 +334,41 @@ public String after(HttpServletRequest request, HttpServletResponse response, St
 ```java
 @Interceptor(uri = "/itest*/t*", order = 1)
 public class ItestInterceptor {
-        private static Logger log = LoggerFactory.getLogger(ItestInterceptor.class);
+    private static Logger log = LoggerFactory.getLogger(ItestInterceptor.class);
 
-        public void before(HttpServletRequest request, HttpServletResponse response) {
-                log.info("before 1 [{}]", request.getRequestURI());
-        }
+    public void before(HttpServletRequest request, HttpServletResponse response) {
+        log.info("before 1 [{}]", request.getRequestURI());
+    }
 
-        public String after(HttpServletRequest request, HttpServletResponse response) {
-                log.info("after 1 [{}]", request.getRequestURI());
-                return null;
-        }
+    public String after(HttpServletRequest request, HttpServletResponse response) {
+        log.info("after 1 [{}]", request.getRequestURI());
+        return null;
+    }
 }
 
 @Interceptor(uri = "/itest*")
 public class HelloInterceptor {
-        private static Logger log = LoggerFactory.getLogger(HelloInterceptor.class);
+    private static Logger log = LoggerFactory.getLogger(HelloInterceptor.class);
 
-        public void before(HttpServletRequest request, HttpServletResponse response) {
-                log.info("before 0 [{}]", request.getRequestURI());
-        }
+    public void before(HttpServletRequest request, HttpServletResponse response) {
+        log.info("before 0 [{}]", request.getRequestURI());
+    }
 
-        public String after(HttpServletRequest request, HttpServletResponse response) {
-                log.info("after 0 [{}]", request.getRequestURI());
-                return null;
-        }
+    public String after(HttpServletRequest request, HttpServletResponse response) {
+        log.info("after 0 [{}]", request.getRequestURI());
+        return null;
+    }
 }
 ```
 
 这两个拦截器拦截的controller为：
 
 ```java
-        @RequestMapping(value = "/itest2/t2")
-        public String index2(HttpServletRequest request) {
-                request.setAttribute("hello", "hello itest2!");
-                return "/index.jsp";
-        }
+@RequestMapping(value = "/itest2/t2")
+public String index2(HttpServletRequest request) {
+    request.setAttribute("hello", "hello itest2!");
+    return "/index.jsp";
+}
 ```
 
 通过order属性定义拦截器的顺序，order越小拦截器越先执行，order默认值为0
