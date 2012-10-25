@@ -20,7 +20,7 @@ firefly-access=INFO,/data/logs
                 xsi:schemaLocation="http://code.google.com/p/firefly/beans http://firefly.googlecode.com/files/beans.xsd">
 
         <component-scan base-package="com.firefly.benchmark"/>
-        <mvc view-path="/template" view-encoding="UTF-8" view-type="fft"/>
+        <mvc view-path="/template" view-encoding="UTF-8" />
 
 </beans>
 ```
