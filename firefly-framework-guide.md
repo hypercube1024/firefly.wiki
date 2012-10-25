@@ -167,7 +167,7 @@ firefly.xml配置文件
 http://firefly.googlecode.com/files/beans.xsd">
 
     <component-scan base-package="com.test.sample"/>
-    <mvc view-path="/WEB-INF/page" view-encoding="UTF-8" view-type="fft"/>
+    <mvc view-path="/WEB-INF/page" view-encoding="UTF-8" />
 
 </beans>
 ```
