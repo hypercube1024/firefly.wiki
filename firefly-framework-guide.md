@@ -174,7 +174,6 @@ http://firefly.googlecode.com/files/beans.xsd">
 
 * view-path表示模版视图存放的路径
 * view-encoding为返回视图的字符集
-* view-type表示视图默认类型，如果使用内嵌的firefly server，只能支持fft类型（即firefly-template）。在Java EE环境下可以使用fft或者jsp
 
 ### Controller使用
 例子：
