@@ -63,8 +63,6 @@ public static void main(String[] args) throws Throwable {
 <tr><td>maxRequestHeadLength</td><td>http 请求头最大长度，默认16k</td></tr>
 <tr><td>maxRangeNum</td><td>http multipart range 请求最大数量，默认为8</td></tr>
 <tr><td>writeBufferSize</td><td>服务器write缓冲区大小，默认8k</td></tr>
-<tr><td>handlerSize</td><td>服务器handler队列的数量，默认值取决于处理器核心数</td></tr>
-<tr><td>maxHandlerQueueSize</td><td>处理队列长度，默认值50k</td></tr>
 <tr><td>maxSessionInactiveInterval</td><td>http session发呆时间，默认为10分钟</td></tr>
 <tr><td>maxUploadLength</td><td>post请求最大长度，默认50MB</td></tr>
 <tr><td>keepAlive</td><td>是否启用http长连接，默认true，最终服务器是否工作在长连接模式，还取决于Connection请求头以及http协议的版本</td></tr>
