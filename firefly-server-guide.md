@@ -80,4 +80,5 @@ public static void main(String[] args) throws Throwable {
 <tr><td>httpSessionListener</td><td>http session监听，当session创建和销毁时触发</td></tr>
 <tr><td>httpConnectionListener</td><td>http 连接监听，当建立和关闭http连接时触发</td></tr>
 <tr><td>fileAccessFilter</td><td>静态文件访问过滤器，可以拦截服务器访问静态资源并做编程处理</td></tr>
+<tr><td>pipeline</td><td>启用HTTP管线化请求，默认关闭</td></tr>
 </table>
