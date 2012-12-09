@@ -1,6 +1,6 @@
 ## 测试环境
 
-* MAC OS X 10.7.3
+* MAC OS X 10.8.2
 * JDK参数：-Xmx1024m -Xms1024m -Xss1m -XX:NewSize?=256m -XX:MaxNewSize?=256m -XX:PermSize?=64m -XX:MaxPermSize?=64m -XX:+UseConcMarkSweepGC -XX:+UseCompressedOops? -XX:+DisableExplicitGC
 * JDK版本: 1.6.0_29
 * CPU: Intel Core i5 2.3GHz
@@ -17,34 +17,60 @@
 
 <table>
 <tr><th>框架</th><th>吞吐量</th><th>错误率</th></tr>
-<tr><td>firefly_1.2</td><td>31412.81/秒</td><td>0%</td></tr>
+<tr><td>firefly-2.0_03</td><td>31975.61/秒</td><td>0%</td></tr>
 <tr><td>spring_3.0.5 + tomcat_6.0.26</td><td>12748.44/秒</td><td>0%</td></tr>
 </table>
 
 ### 测试报告详情
 
-#### firefly_1.2
+#### firefly-2.0_03
 
 ```
+This is ApacheBench, Version 2.3 <$Revision: 655654 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 127.0.0.1 (be patient)
+
+
 Server Software:        firefly-server/1.0
 Server Hostname:        127.0.0.1
 Server Port:            6655
 
-Document Path:          /app/index
-Document Length:        2714 bytes
+Document Path:          /index
+Document Length:        2706 bytes
 
 Concurrency Level:      100
-Time taken for tests:   3.183 seconds
+Time taken for tests:   3.127 seconds
 Complete requests:      100000
 Failed requests:        0
 Write errors:           0
 Keep-Alive requests:    100000
-Total transferred:      288414420 bytes
-HTML transferred:       271413570 bytes
-Requests per second:    31412.81 [#/sec] (mean)
-Time per request:       3.183 [ms] (mean)
-Time per request:       0.032 [ms] (mean, across all concurrent requests)
-Transfer rate:          88475.65 [Kbytes/sec] received
+Total transferred:      287520125 bytes
+HTML transferred:       270618942 bytes
+Requests per second:    31975.61 [#/sec] (mean)
+Time per request:       3.127 [ms] (mean)
+Time per request:       0.031 [ms] (mean, across all concurrent requests)
+Transfer rate:          89781.55 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.2      0       8
+Processing:     0    3   4.4      2      43
+Waiting:        0    3   4.4      2      43
+Total:          0    3   4.4      2      43
+
+Percentage of the requests served within a certain time (ms)
+  50%      2
+  66%      3
+  75%      4
+  80%      5
+  90%      6
+  95%      7
+  98%     25
+  99%     28
+ 100%     43 (longest request)
+
 ```
 
 #### spring_3.0.5 + tomcat_6.0.26
@@ -81,14 +107,21 @@ Transfer rate:          37652.59 [Kbytes/sec] received
 
 <table>
 <tr><th>框架</th><th>吞吐量</th><th>错误率</th></tr>
-<tr><td>firefly_1.2</td><td>16564.66/秒</td><td>0%</td></tr>
+<tr><td>firefly_1.2</td><td>16432.96/秒</td><td>0%</td></tr>
 </table>
 
 ### 测试报告详情
 
-#### firefly_1.2
+#### firefly-2.0_03
 
 ```
+This is ApacheBench, Version 2.3 <$Revision: 655654 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 127.0.0.1 (be patient)
+
+
 Server Software:        firefly-server/1.0
 Server Hostname:        127.0.0.1
 Server Port:            6655
@@ -97,15 +130,34 @@ Document Path:          /index.html
 Document Length:        90 bytes
 
 Concurrency Level:      100
-Time taken for tests:   6.037 seconds
+Time taken for tests:   6.085 seconds
 Complete requests:      100000
 Failed requests:        0
 Write errors:           0
 Keep-Alive requests:    100000
-Total transferred:      25803096 bytes
-HTML transferred:       9001080 bytes
-Requests per second:    16564.66 [#/sec] (mean)
-Time per request:       6.037 [ms] (mean)
-Time per request:       0.060 [ms] (mean, across all concurrent requests)
-Transfer rate:          4174.02 [Kbytes/sec] received
+Total transferred:      25700514 bytes
+HTML transferred:       9000180 bytes
+Requests per second:    16432.96 [#/sec] (mean)
+Time per request:       6.085 [ms] (mean)
+Time per request:       0.061 [ms] (mean, across all concurrent requests)
+Transfer rate:          4124.37 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.1      0       5
+Processing:     0    6   4.9      4      46
+Waiting:        0    6   4.8      4      46
+Total:          0    6   4.9      4      46
+
+Percentage of the requests served within a certain time (ms)
+  50%      4
+  66%      6
+  75%      8
+  80%      9
+  90%     12
+  95%     16
+  98%     20
+  99%     25
+ 100%     46 (longest request)
+
 ```
