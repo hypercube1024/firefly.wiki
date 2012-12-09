@@ -107,7 +107,7 @@ Transfer rate:          37652.59 [Kbytes/sec] received
 
 <table>
 <tr><th>框架</th><th>吞吐量</th><th>错误率</th></tr>
-<tr><td>firefly_1.2</td><td>16432.96/秒</td><td>0%</td></tr>
+<tr><td>firefly-2.0_03</td><td>16432.96/秒</td><td>0%</td></tr>
 </table>
 
 ### 测试报告详情
