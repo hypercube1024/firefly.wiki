@@ -83,4 +83,5 @@ public static void main(String[] args) throws Throwable {
 <tr><td>pipeline</td><td>启用HTTP管线化请求，默认关闭</td></tr>
 <tr><td>maxConnectionTimeout</td><td>连接超时，默认5秒</td></tr>
 <tr><td>maxConnections</td><td>最大连接数限制，默认2000</td></tr>
+<tr><td>errorPage</td><td>自定义错误页面</td></tr>
 </table>
