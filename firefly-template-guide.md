@@ -211,8 +211,8 @@ FunctionRegistry.add("testFunction", function);
 
 <table>
 <tr><th>模板引擎</th><th>吞吐量</th></tr>
-<tr><td>firefly-template_1.0</td><td>1805tps</td></tr>
-<tr><td>freemark_2.3.18</td><td>1275tps</td></tr>
+<tr><td>firefly-template_1.0</td><td>2917tps</td></tr>
+<tr><td>freemark_2.3.18</td><td>1588tps</td></tr>
 </table>
 
 
