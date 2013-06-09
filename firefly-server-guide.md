@@ -84,4 +84,8 @@ public static void main(String[] args) throws Throwable {
 <tr><td>maxConnectionTimeout</td><td>连接超时，默认5秒</td></tr>
 <tr><td>maxConnections</td><td>最大连接数限制，默认2000</td></tr>
 <tr><td>errorPage</td><td>自定义错误页面</td></tr>
+<tr><td>secure</td><td>启用TLS/SSL加密</td></tr>
+<tr><td>credentialPath</td><td>服务端证书路径</td></tr>
+<tr><td>keystorePassword</td><td>密钥仓库密码</td></tr>
+<tr><td>keyPassword</td><td>密钥</td></tr>
 </table>
