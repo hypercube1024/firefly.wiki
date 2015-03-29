@@ -43,7 +43,7 @@ Firefly framework is a high performance full-stack java web framework. It helps 
 
 Running firefly is very easy, now you can download the dependency from Apache Central Repository, the pom is:
 
-{% highlight xml %}
+```xml
 <dependency>
   <groupId>com.fireflysource</groupId>
   <artifactId>firefly-common</artifactId>
@@ -64,7 +64,7 @@ Running firefly is very easy, now you can download the dependency from Apache Ce
   <artifactId>firefly</artifactId>
   <version>3.0.4</version>
 </dependency>
-{% endhighlight %}
+```
 
 There are two ways to start a firefly application, building by maven, or just run it on eclipse simply.
 
@@ -72,11 +72,11 @@ There are two ways to start a firefly application, building by maven, or just ru
 1. Clone firefly source code from Github.
 2. Find the demo project 'firefly-demo', modify the log path in firefly-log.properties, you can find it in 'firefly-demo/src/main/resources', in this case, you __*Must*__ modify these three rows to your own location
 
-{% highlight properties %}
+```
 firefly-system=INFO,/Users/qiupengtao/develop/logs
 firefly-access=INFO,/Users/qiupengtao/develop/logs
 demo-log=INFO,/Users/qiupengtao/develop/logs
-{% endhighlight %}
+```
 
 When you have finished these operations above-mentioned, run maven command 'mvn test' and 'mvn compile', then run the class 'App' and visit the URL http://localhost:8080/index in your browser, you will see the 'Hello World'.  
 
@@ -87,10 +87,10 @@ When you have finished these operations above-mentioned, run maven command 'mvn 
 2. Open Eclipse IDE and import the demo project - 'firefly-benchmark'
 3. Modify the log path in firefly-log.properties, you can find it in 'firefly-benchmark/src', in this case, you __*Must*__ modify these two rows to your own location
 
-{% highlight properties %}
+```
 firefly-system=INFO,/Users/qiupengtao/develop/logs
 firefly-access=INFO,/Users/qiupengtao/develop/logs
-{% endhighlight %}
+```
 
 When you have finished these operations above-mentioned, run the class 'Bootstrap' and visit the URL http://localhost:8080/ in your browser, you will see the 'Hello World'.  
 
@@ -107,7 +107,7 @@ Firefly has three kinds of components - Interceptor, Controller and Component wh
 
 Controller is used to process HTTP request. Every controller can bind one or more HTTP URLs. The first, we can declare a controller like this: (all examples can be found in project 'firefly-demo')
 
-{% highlight java %}
+```java
 @Controller
 public class IndexController {
 
@@ -124,14 +124,15 @@ public class IndexController {
 		return new TemplateView("/index.html");
 	}
 }
-{% endhighlight %}
+```
 
 1. The method index binds to the URI "/index", when you visit URL "http://host:port/index", method index will be called.
 2. The method document binds to a URI pattern "/document/?/?". That the parameter is annotated by @PathVariable will receive the matched part of URI. For example, when you visit "http://host:port/document/22/xxx", the args value is ["22", "xxx"].
 
 #### URL parameter binding
 Firefly supports the HTTP parameters bind to a java bean automatically. It's a very useful for posting a form that contains many fields.
-{% highlight java %}
+
+```java
 public class GoodsInformation {
 
 	private String title;
@@ -141,8 +142,9 @@ public class GoodsInformation {
 	private Integer status;
 	...
 }
-{% endhighlight %}
-{% highlight java %}
+```
+
+```java
 @Controller
 public class GoodsController {
 	
@@ -156,7 +158,7 @@ public class GoodsController {
 		return new TextView("ok: " + goodsInformation);
 	}
 }
-{% endhighlight %}
+```
 
 As you see, the method parameter of controller supports four types: HttpServletRequest, HttpServletResponse, @PathVariable annotated String[] and @HttpParam annotated java bean. You can use these four types arbitrarily, don't care the parameter order and number. Even no one parameter is allowed.  
 
@@ -166,7 +168,8 @@ In above case, when you submit a HTTP post request, firefly will bind all the sa
 The controller method returns a View interface (com.firefly.mvc.web.View) that is used to do HTTP response. If you return null or the controller method's return value is void, you need do response using HttpServletResponse. Firefly has five kinds of implementation classes of View interface, TemplateView, TextView, JsonView, RedirectView, StaticFileView. You can also develop yourself View interface implementation.
 
 Example JsonView:
-{% highlight java %}
+
+```java
 @RequestMapping(value = "/goods/get")
 public View getJson(HttpServletRequest request) {
 	String title = request.getParameter("title");
@@ -178,18 +181,20 @@ public View getJson(HttpServletRequest request) {
 	}
 	return new JsonView(map.get(title));
 }
-{% endhighlight %}
+```
 
 JsonView's constructor receives a Object and serializes it to json format automatically.  
 
 
 Example StaticFileView:
-{% highlight java %}
+
+``` java
 @RequestMapping(value = "/goods/introductions")
 public View getFile() {
 	return new StaticFileView("/file-test.html");
 }
-{% endhighlight %}
+```
+
 StaticFileView outputs a static file in server home.  
 
 The RedirectView do a 302 response. The TextView is used to output plain texts and the TemplateView is used to render Firefly template, you can find examples in previous sections.
@@ -197,7 +202,7 @@ The RedirectView do a 302 response. The TextView is used to output plain texts a
 #### Custom view
 The View.render method is a callback method when the Firefly HTTP Server do a response. So you just implement that method, if you want to develop a custom view. You can develop some custom views for different kinds of pages. It helps you greatly reduce duplicated codes.
 
-{% highlight java %}
+```java
 @RequestMapping(value = "/goods/information")
 public View getGoodsInformation() {
 	return new View(){
@@ -218,14 +223,14 @@ public View getGoodsInformation() {
 		
 	}};
 }
-{% endhighlight %}
+```
 
 As you see, Firefly receives whatever implementations of View interface.
 
 #### File uploading
 Firefly uploads file as same as the other Java EE Server which supports Servlet 3.0. It uses HttpServletRequest API simply.
 
-{% highlight java %}
+```java
 @RequestMapping(value = "/goods/upload", method=HttpMethod.POST)
 public View uploadGoodsInformation(HttpServletRequest request) {
 	try {
@@ -236,14 +241,14 @@ public View uploadGoodsInformation(HttpServletRequest request) {
 	}
 	return new TextView("uploading success!");	
 }
-{% endhighlight %}
+```
 
 Firefly HTTP Server implements Part interface completely, the details you can see <a href="http://docs.oracle.com/javaee/7/api/javax/servlet/http/Part.html" target="_blank">Part API document</a>.
 
 #### Asynchronous context
 Firefly supports the server end asynchronous handling. If you don't want to do response in current thread, you need start an asynchronous context, and then, do response in another thread. It's appropriate for invoking some remote interfaces asynchronously, such as you start a asynchronous HTTP request in a controller, you can do response in the callback method, not blocking current thread.
 
-{% highlight java %}
+```java
 @RequestMapping(value = "/goods/asyncNotice")
 public View getInformationAsynchronously(HttpServletRequest request, HttpServletResponse response) {
 	PrintWriter writer = null;
@@ -297,11 +302,11 @@ private class TestRunnable implements Runnable {
 }
 
 ...
-{% endhighlight %}
+```
 
 More details of above sample you can find in GoodsController.java of 'firefly-demo'. When you run 'telnet localhost 8080' and send a HTTP request to '/goods/asyncNotice', the screen will print 'start asynchronous notice', and after 5 seconds, the screen will print the rest of texts.
 
-{% highlight bash %}
+```bash
 ~$ telnet localhost 8080
 Trying 127.0.0.1...
 Connected to localhost.
@@ -330,14 +335,14 @@ async context complete
 0
 
 Connection closed by foreign host.
-{% endhighlight %}
+```
 
 If you invoke 'writer.flush()' method, Firefly HTTP server will do a response using HTTP chunked encoding forcedly. 
 
 ### Interceptor
 The interceptor is used to intercept HTTP requests. You can do some operations before or after the controller is invoked.
 
-{% highlight java %}
+```java
 @Interceptor(uri = "/goods/*", order=0)
 public class GoodsInformationInterceptorStep1 {
 
@@ -363,24 +368,24 @@ public class GoodsInformationInterceptorStep2 {
 		return view;
 	}
 }
-{% endhighlight %}
+```
 
 The interceptor uses a URL pattern to match the HTTP request. And the order specifies the invoking order. In the above sample, it prints:
 
-{% highlight text %}
+```
 INFO 2014-11-08 20:52:15	befor goods information step 1
 INFO 2014-11-08 20:52:15	befor goods information step 2
 INFO 2014-11-08 20:52:15	goods information controller
 INFO 2014-11-08 20:52:15	after goods information step 2
 INFO 2014-11-08 20:52:15	after goods information step 1
-{% endhighlight %}
+```
 
 ### Component
 Usually, the component is used to process business logic. You can inject a component to another component, controller or interceptor.
 The Firefly framework need a root configuration file - firefly.xml, also you can specify another file name using Config.setConfigFileName.
 In the root configuration file, you can import other configuration files. Usually, we configure basic settings in the root file and do some additional settings in other files.
 
-{% highlight xml %}
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.fireflysource.com/beans"
 		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -392,7 +397,7 @@ In the root configuration file, you can import other configuration files. Usuall
 	<mvc view-path="/template" view-encoding="UTF-8"/>
 	
 </beans>
-{% endhighlight %}
+```
 
 1. `<import/>` node sets the path of a configuration file.
 2. `<component-scan/>` node sets the scan path of components.
@@ -404,7 +409,8 @@ The configuration details can be found in the <a href="http://www.fireflysource.
 
 
 #### Injecting a component based on XML
-{% highlight java %}
+
+```java
 public class Fruit {
 
 	private String title;
@@ -414,10 +420,10 @@ public class Fruit {
 	
 	// ... setter and getter method
 }
-{% endhighlight %}
+```
 
 
-{% highlight java %}
+```java
 public class FruitServiceImpl implements FruitService {
 	
 	private Map<String, Fruit> map;
@@ -434,9 +440,9 @@ public class FruitServiceImpl implements FruitService {
 	}
 
 }
-{% endhighlight %}
+```
 
-{% highlight xml %}
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.fireflysource.com/beans"
 		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -486,12 +492,13 @@ public class FruitServiceImpl implements FruitService {
 	</bean>
 	
 </beans>
-{% endhighlight %}
+```
 
 Firefly supports the constructor and setter method injecting in XML files. You can inject an object which is List, Map, Array, Primitive types, String or any types to another object. The configuration details can be found in the <a href="http://www.fireflysource.com/beans.xsd" target="_blank">schema file</a>.
 
 #### Injecting a component based on annotation
-{% highlight java %}
+
+```java
 @Controller
 public class FruitController {
 	
@@ -504,11 +511,11 @@ public class FruitController {
 		return new JsonView(fruitService.getFruitByTitle(title));
 	}
 }
-{% endhighlight %}
+```
 
 You can use the `@Inject` to inject a component simply. The `@Inject` targets contain method, constructor and field. For example:
 
-{% highlight java %}
+```java
 @Component
 public class FruitServiceWrap {
 	private FruitService fruitService;
@@ -519,24 +526,25 @@ public class FruitServiceWrap {
 	}
 	
 }
-{% endhighlight %}
+```
 
 In this case, when you visit http://localhost:8080/fruit/apple, the browser will show:
-{% highlight json %}
+
+```json
 {
 	category: "mobile phone",
 	price: 4999,
 	season: "full year",
 	title: "apple"
 }
-{% endhighlight %}
+```
 
 This is a classic web application architecture. The controller handles HTTP request, and the business logic is in the service.
 
 ## HTTP server
 You don't need any other web server for startup. It just runs `ServerBootstrap.start(config)` in main method.
 
-{% highlight java %}
+```java
 public class App {
 	
 	public static void main(String[] args) throws Throwable {
@@ -552,7 +560,7 @@ public class App {
 		ServerBootstrap.start(config);
 	}
 }
-{% endhighlight %}
+```
 
 These tables below introduce the configuration details.
 
@@ -740,7 +748,7 @@ When the Firefly server starts up, the template will be compiled to java byte co
 
 ### Object navigation
 
-{% highlight html %}
+```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -752,7 +760,7 @@ When the Firefly server starts up, the template will be compiled to java byte co
 </div>
 </body>
 </html>
-{% endhighlight %}
+```
 
  * `${u.name}` It invokes user.getName() and prints that value.
  * `${len(users)}` It invokes a custom function len() to get List.size and prints it. 
@@ -761,7 +769,7 @@ When the Firefly server starts up, the template will be compiled to java byte co
  
 ### If else and elseif
 
-{% highlight html %}
+```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -797,17 +805,17 @@ When the Firefly server starts up, the template will be compiled to java byte co
         </div>
 </body>
 </html>
-{% endhighlight %}
+```
 
 ### Eval
 
-{% highlight html %}
+```html
 <div><!-- #eval 3.0 + 3 * 5.0 / 2.0 --></div>
-{% endhighlight %}
+```
 
 ### For
 
-{% highlight html %}
+```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -832,11 +840,11 @@ ${i} &nbsp;&nbsp;
 </div>
 </body>
 </html>
-{% endhighlight %}
+```
 
 ### Switch case
 
-{% highlight html %}
+```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -853,12 +861,12 @@ ${i} &nbsp;&nbsp;
 
 </body>
 </html>
-{% endhighlight %}
+```
 
 
 ### Include
 
-{% highlight html %}
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -869,11 +877,11 @@ ${i} &nbsp;&nbsp;
 <!-- #include /common/top.html?title=thisIsOnePage -->
 </body>
 </html>
-{% endhighlight %}
+```
 
 ### Set
 
-{% highlight html %}
+```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -887,13 +895,13 @@ apple's price: ${price}
 
 </body>
 </html>
-{% endhighlight %}
+```
 
 ### Custom function
 
 You can write a function in java and invoke it in template. For example:
 
-{% highlight java %}
+```java
 Function function = new Function(){
         @Override
         public void render(Model model, OutputStream out, Object... obj) {
@@ -910,7 +918,8 @@ Function function = new Function(){
 };
 
 FunctionRegistry.add("testFunction", function);
-{% endhighlight %}
+```
+
 And then, you invoke it in template like this : `${testFunction(3, "hello", user.age)}`.  
 
 Firefly has some default functions, you can find them in package com.firefly.template.function.
@@ -927,7 +936,8 @@ Environment:
  * RAM: 8G
 
 Test case:
-{% highlight text %}
+
+```
 ./ab -k -n100000 -c100 $URL
 {% endhighlight %}
 
@@ -964,7 +974,7 @@ Percentage of the requests served within a certain time (ms)
   98%      6
   99%      8
  100%     96 (longest request)
-{% endhighlight %} 
+```
 
 
 ##Contact information
